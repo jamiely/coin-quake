@@ -8,10 +8,10 @@
 // --ref picks the build to capture: a git ref (default `latest`, the release the cabinet runs) is checked out
 // into a temporary worktree and built there; `--ref .` captures this checkout as it is. Needs Google Chrome
 // (Playwright's `chrome` channel) and ffmpeg. Output mirrors LaunchBox's own folders under docs/launchbox/, so
-// installing is a copy of that tree over C:\Users\arcade\LaunchBox (see docs/launchbox/README.md).
+// install by copying that tree into your LaunchBox installation (see docs/launchbox/README.md).
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -52,7 +52,7 @@ const SCREEN = { width: 1050, height: 1680 };
 const font = (px) => GAME.logo.font.replace('{size}', px).replaceAll('"', "'");
 const { dark, mid, accent, text } = GAME.colors;
 const VIDEO_SECONDS = 30;
-const FFMPEG = process.env.FFMPEG ?? (existsSync('/opt/homebrew/bin/ffmpeg') ? '/opt/homebrew/bin/ffmpeg' : 'ffmpeg');
+const FFMPEG = process.env.FFMPEG ?? 'ffmpeg';
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(repo, 'docs/launchbox');
 const ref = process.argv.includes('--ref') ? process.argv[process.argv.indexOf('--ref') + 1] : 'latest';

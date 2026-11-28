@@ -1,10 +1,10 @@
 # Coin Quake: game design
 
-> Working title **Coin Quake**, repo `coin-quake` (`/Users/jamiely/code/coin-quake`, GitHub `jamiely/coin-quake`).
+> Working title **Coin Quake**, repo `coin-quake` (GitHub `jamiely/coin-quake`).
 > Status: approved by the user (decisions 1a 2a 3a 4a 5a 6a 7a). Phase 1 next.
 
-A one-button 3D coin pusher for the Vermilion cabinet (portrait 1050x1680). It plays like Neon Reef
-(`/Users/jamiely/code/vicky`): you drop, the pusher shoves, and things fall off the front edge. Three things are
+A one-button 3D coin pusher for a portrait display. It plays like Neon Reef
+(the `vicky` repository): you drop, the pusher shoves, and things fall off the front edge. Three things are
 turned up much further than in Neon Reef:
 
 1. **Aim.** A swinging dropper lets one button pick where each coin lands.
@@ -68,7 +68,7 @@ tray → pusher shoves → coins and prizes fall off the front → payouts, mete
 | **Tap** | Drop one coin from the dropper's current position. |
 | **Hold** | Auto-drop a stream (4 coins/s) while the dropper keeps swinging. You "spray" coins across the field. |
 | **Tap during an event prompt** | The same button does the event action (stop a wheel, fire a cannon, catch a bonus). There is never a second control. |
-| **C** (credit button) | +credits (5 credits = 50 coins per press, like Neon Reef's batch). The cabinet's 1.5 s hold-to-exit stays in JoyToKey/AHK; the game ignores key repeats. |
+| **C** (credit button) | +credits (5 credits = 50 coins per press, like Neon Reef's batch). Any external hold-to-exit mapping stays outside the game; the game ignores key repeats. |
 
 ### 2.2 Aiming: the swinging dropper
 
@@ -497,9 +497,7 @@ overlay box.
 
 ## 7. Performance budget (cabinet PC)
 
-**Hardware (read from the cabinet's registry over SSH):** Vermilion has an **NVIDIA GeForce RTX 3060** and an
-**AMD Ryzen 5 5600** (6 cores, 12 threads). The GPU has plenty of headroom; the binding constraint is the
-single-threaded physics step on the CPU. The game still measures frame time on the cabinet in Phase 1.
+Measure frame time on the target display and hardware before release.
 
 | Budget | Target |
 |---|---|

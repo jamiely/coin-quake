@@ -1,6 +1,6 @@
 # Coin Quake
 
-A one-button cartoon coin pusher for the Vermilion arcade cabinet (portrait 1050x1680). The design, approved
+A one-button cartoon coin pusher for portrait displays. The design, approved
 decisions and roadmap are in [GAME_DESIGN.md](GAME_DESIGN.md).
 
 **This build:**
