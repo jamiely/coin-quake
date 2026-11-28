@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 // HEAD/worktree privacy guard; history and packaged artifacts require a separate audit.
 export function privateFinding(path, text) {
   return /(^|\/)(?:\.agents|\.playwright-mcp|cabinet)\//.test(path)
-    || /(?:[/\\](?:Users|home)[/\\]|[A-Z]:\\|vermi[l]ion|lavender[-]arcade[-]backup|jamie[.]ly@gmail[.]com|\bSSH\b|\bRTX\s*3060\b|BoomBoomMatsuri[.]cfg|JoyToKey[_])/i.test(text);
+    || /(?:[/\\](?:Users|home)[/\\]|[A-Z]:\\|[.]localdomain\b|[a-z]+-arcade-backup|@gmail[.]com|\bSSH\b|JoyToKey[_]|Button\d{2}=)/i.test(text);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
