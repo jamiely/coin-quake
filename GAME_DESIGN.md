@@ -513,7 +513,7 @@ Measure frame time on the target display and hardware before release.
 | Audio | ≤ 24 voices; coin clinks capped at 6 per 100 ms |
 | Levels | One floor loaded at a time. The next floor builds during the breakthrough fall (≤ 1 s of the shaft), and the old one is disposed. Bonus worlds are tiny separate scenes; the main physics world pauses while a warp runs |
 
-A built-in **perf HUD** (`?debug=1`) shows fps, ms per subsystem, body count, particle count and draw calls, and a
+A built-in **perf HUD** (`?debug`, or `--perf-overlay` in the desktop app) shows fps, ms per subsystem, body count, particle count and draw calls, and a
 **stress preset** (Fever plus jackpot plus 350 coins) checks the worst case. CI runs the Electron smoke test.
 
 ## 8. What makes it "over the top" beyond Neon Reef

@@ -56,7 +56,8 @@ with `SHAPE=cyl|round|box|hull|ball` and `IT=<solver iterations>`.
 
 `npm run build:electron:win` builds `Coin-Quake-<version>-win-x64-portable.exe`. Every push to `main` publishes
 it to the GitHub `latest` release, which the cabinet's daily updater installs. The window fills the display it
-opens on; `--fullscreen` starts it fullscreen (LaunchBox passes this flag).
+opens on; `--fullscreen` starts it fullscreen (LaunchBox passes this flag), and `--perf-overlay` shows the perf HUD
+(the desktop app's `?debug`; Electron reserves `--debug` for its own debugger).
 
 ## Art still needed
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error plain ESM module shared with the Electron main process
-import { windowLayout } from '../electron/window.mjs';
+import { pageQuery, windowLayout } from '../electron/window.mjs';
 
 const portrait = {
   bounds: { x: 0, y: 0, width: 1080, height: 1920 },
@@ -20,5 +20,16 @@ describe('electron windowLayout', () => {
       fullscreen: true,
       bounds: { x: 0, y: 0, width: 1080, height: 1920 },
     });
+  });
+});
+
+describe('electron pageQuery', () => {
+  it('opens the perf HUD with --perf-overlay', () => {
+    expect(pageQuery(['Coin Quake.exe', '--perf-overlay'])).toBe('?debug');
+  });
+
+  it('loads the plain page without it, and ignores Electron\'s reserved --debug', () => {
+    expect(pageQuery(['Coin Quake.exe', '--fullscreen'])).toBe('');
+    expect(pageQuery(['Coin Quake.exe', '--debug'])).toBe('');
   });
 });

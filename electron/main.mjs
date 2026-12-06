@@ -2,7 +2,7 @@ import { app, BrowserWindow, protocol, screen } from "electron";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { windowLayout } from "./window.mjs";
+import { pageQuery, windowLayout } from "./window.mjs";
 
 const projectRoot = fileURLToPath(new URL("../", import.meta.url));
 const distRoot = path.join(projectRoot, "dist");
@@ -106,9 +106,7 @@ async function createWindow() {
     app.exit(1);
   });
   const smokeRun = smoke ? (await import("./smoke.mjs")).prepareSmoke(win, projectRoot) : null;
-  // `--debug` opens the perf HUD (fps, physics/render ms) for measuring on the cabinet.
-  const query = process.argv.includes("--debug") ? "?debug" : "";
-  await win.loadURL(devUrl ?? `${origin}/index.html${query}`);
+  await win.loadURL(devUrl ?? `${origin}/index.html${pageQuery(process.argv)}`);
   if (smokeRun) {
     await smokeRun();
   } else {
