@@ -281,6 +281,10 @@ A 25 s state where the whole machine goes berserk: ×3 payouts, free coin stream
 lightning everywhere, the Bonus Wheel spinning on its own, and constant confetti. It ends with a "cool-down"
 sequence: steam venting, lights fading to cyan, and the tally rolling up on the counter.
 
+As built (12/2026): fever lasts 20 s, then the gauge stays cold for 20 s, and combo steps past 4 add no more
+pressure, so a busy player QUAKEs about every 45 s instead of living in fever. Each QUAKE in a run hits harder:
+×3, then ×4, then ×5 for the rest of the run.
+
 ### 4.5a Close-up zooms
 
 The camera is an active director, not a fixed view. It **punches in** on the action and snaps back, like a

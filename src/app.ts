@@ -389,6 +389,7 @@ export class Game {
         tier: this.pressure.tier,
         pressure: this.pressure.value,
         fever: this.pressure.fever,
+        cooling: this.pressure.cooling,
         combo: this.pressure.combo,
         cheering: this.fx.celebration.active,
         sincePayout: this.simTime - this.lastPayAt,

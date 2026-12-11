@@ -30,6 +30,8 @@ export interface StageState {
   pressure: number;
   /** Seconds of QUAKE fever left (0 when calm). */
   fever: number;
+  /** Just after a fever the gauge is cold and builds nothing: its face frosts over. */
+  cooling: boolean;
   combo: number;
   /** A celebration is playing: Bolt cheers. */
   cheering: boolean;
@@ -212,6 +214,7 @@ export class Stage {
     this.machine.gauge.needle.rotation.z = gaugeAngle(s.pressure) + tremble;
     const pulse = s.tier >= 3 || s.fever > 0 ? 1 + 0.06 * Math.sin(realTime * 14) : 1;
     this.machine.gauge.group.scale.setScalar(pulse);
+    this.machine.gauge.face.color.lerp(this.c.set(s.cooling ? '#8fd8ff' : '#ffffff'), 0.08);
     this.machine.topper.scale.setScalar(s.fever > 0 ? 1 + 0.04 * Math.sin(realTime * 18) : 1);
   }
 

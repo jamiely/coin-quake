@@ -10,6 +10,11 @@ export const PRESSURE = {
   perHotCoin: 2.2,
   /** Each combo step past 1 adds this much on top. */
   perComboStep: 0.35,
+  /**
+   * Combo steps past this many add nothing more. Uncapped, a long chain on a flooded tray pinned the gauge: probes/
+   * quake.test.ts measured fever running 76-78% of a run, with QUAKEs 0-7 s apart, so QUAKE stopped feeling special.
+   */
+  comboStepMax: 4,
   /** Drain per second after `drainDelay` seconds without gains. */
   drain: 1.5,
   drainDelay: 4,
@@ -19,18 +24,30 @@ export const PRESSURE = {
   comboWindow: 1.5,
   /** Combo milestones that get a big reaction. */
   milestones: [10, 25, 50] as const,
-  feverDuration: 25,
+  /**
+   * Fever length, and how long the gauge then stays cold (gains are ignored), so the tray the fever flooded can't QUAKE
+   * again at once. With the combo cap, the probe's busy bot QUAKEs about every 45 s, with fever 41% of the run.
+   */
+  feverDuration: 20,
+  cooldown: 20,
   feverMultiplier: 3,
+  /** Each later QUAKE in a run adds 1 to the multiplier, up to this. */
+  feverMultiplierMax: 5,
 };
 
 export type Tier = 0 | 1 | 2 | 3;
+
+/** The multiplier of a run's `n`th QUAKE: each one hits harder, up to a cap. */
+export function feverMultiplier(n: number): number {
+  return Math.min(PRESSURE.feverMultiplier + Math.max(0, n - 1), PRESSURE.feverMultiplierMax);
+}
 
 export type PressureEvent =
   | { type: 'tier'; tier: Tier; from: Tier }
   | { type: 'combo'; count: number }
   | { type: 'milestone'; count: number }
   | { type: 'comboEnd'; count: number }
-  | { type: 'quake' }
+  | { type: 'quake'; multiplier: number }
   | { type: 'feverEnd' };
 
 export class Pressure {
@@ -43,6 +60,7 @@ export class Pressure {
   quakes = 0;
   private lastGainAt = 0;
   private lastPayAt = -Infinity;
+  private coolUntil = -Infinity;
   private now = 0;
 
   get tier(): Tier {
@@ -54,9 +72,14 @@ export class Pressure {
     return this.fever > 0;
   }
 
+  /** Just after a fever: the gauge is cold and builds nothing. */
+  get cooling(): boolean {
+    return this.now < this.coolUntil;
+  }
+
   /** Point multiplier for payouts right now. */
   get multiplier(): number {
-    return this.inFever ? PRESSURE.feverMultiplier : 1;
+    return this.inFever ? feverMultiplier(this.quakes) : 1;
   }
 
   /** A dropped coin landed on the shelf. */
@@ -72,7 +95,7 @@ export class Pressure {
     this.lastPayAt = this.now;
     events.push({ type: 'combo', count: this.combo });
     if ((PRESSURE.milestones as readonly number[]).includes(this.combo)) events.push({ type: 'milestone', count: this.combo });
-    const amount = (hot ? PRESSURE.perHotCoin : PRESSURE.perFrontCoin) + PRESSURE.perComboStep * (this.combo - 1);
+    const amount = (hot ? PRESSURE.perHotCoin : PRESSURE.perFrontCoin) + PRESSURE.perComboStep * Math.min(this.combo - 1, PRESSURE.comboStepMax);
     events.push(...this.gain(amount));
     return events;
   }
@@ -100,7 +123,10 @@ export class Pressure {
       this.fever = Math.max(0, this.fever - dt);
       // Fever burns the gauge down to zero over its duration, so the cool-down lands calm.
       this.setValue((this.fever / PRESSURE.feverDuration) * 100, events);
-      if (!this.inFever) events.push({ type: 'feverEnd' });
+      if (!this.inFever) {
+        this.coolUntil = this.now + PRESSURE.cooldown;
+        events.push({ type: 'feverEnd' });
+      }
     } else if (this.now - this.lastGainAt > PRESSURE.drainDelay) {
       this.setValue(this.value - PRESSURE.drain * dt, events);
     }
@@ -109,13 +135,13 @@ export class Pressure {
 
   private gain(amount: number): PressureEvent[] {
     const events: PressureEvent[] = [];
-    if (this.inFever || this.frozen) return events;
+    if (this.inFever || this.frozen || this.cooling) return events;
     this.lastGainAt = this.now;
     this.setValue(this.value + amount, events);
     if (this.value >= 100) {
       this.fever = PRESSURE.feverDuration;
       this.quakes++;
-      events.push({ type: 'quake' });
+      events.push({ type: 'quake', multiplier: feverMultiplier(this.quakes) });
     }
     return events;
   }

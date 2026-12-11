@@ -325,7 +325,7 @@ export class Fx {
         this.feverPoints = 0;
         this.juice.fire('quake', 5);
         this.sound.quake();
-        this.overlay.titleCard('QUAKE!!!', '#ff3d2e', 'EVERYTHING x3', 1.8, 10);
+        this.overlay.titleCard('QUAKE!!!', '#ff3d2e', `EVERYTHING x${e.multiplier}`, 1.8, 10);
         this.confetti(400);
         this.particles.burst({ at: { x: 0, y: 10, z: 0 }, count: 220, color: '#ffffff', speed: 90, size: 1.1, life: 0.7, drag: 3 }, this.rand);
         this.volley(4, 0.9);

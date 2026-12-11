@@ -4,6 +4,16 @@
  */
 
 const PENTATONIC = [0, 2, 4, 7, 9];
+
+/**
+ * A payout's place on the combo ladder: the ring's pitch climb and the pentatonic pickup note. Coins that fall after a run
+ * ends pay with combo 0 (pressure is frozen); they sit at the bottom rung instead of producing NaN.
+ */
+export function comboLadder(combo: number): { climb: number; f: number } {
+  const step = Math.max(0, Math.min(combo - 1, 24));
+  const semis = 12 * Math.floor(step / 5) + PENTATONIC[step % 5]!;
+  return { climb: 2 ** (Math.min(step, 18) / 12), f: 660 * 2 ** (semis / 12) };
+}
 /** Most spans sounding at the same instant anywhere within [start, end). Peaks occur where a span begins. */
 export function peakOverlap(spans: readonly [number, number][], start: number, end: number): number {
   let peak = 0;
@@ -138,15 +148,12 @@ export class Sound {
    * semitone with each coin in the chain, over a pickup chime on the combo ladder. Bonus coins add a sparkle.
    */
   payout(combo: number, hot: boolean, pitch = 1, bonus = false): void {
-    const step = Math.min(combo - 1, 24);
-    const climb = 2 ** (Math.min(combo - 1, 18) / 12);
+    const { climb, f } = comboLadder(combo);
     const ring = 1900 * pitch * climb * (0.98 + Math.random() * 0.04);
     this.tone(180 * pitch, 0.07, 0.22, 'sine', 90 * pitch);
     this.noiseHit(0.04, 3200 * pitch, 0.12, 'bandpass');
     this.tone(ring, 0.22, 0.11, 'triangle');
     this.tone(ring * 2.76, 0.14, 0.035, 'sine');
-    const semis = 12 * Math.floor(step / 5) + PENTATONIC[step % 5]!;
-    const f = 660 * 2 ** (semis / 12);
     this.tone(f, 0.12, 0.13, 'square', f * 1.02, 0.02);
     this.tone(f * 2, 0.09, 0.06, 'sine', undefined, 0.02);
     if (hot) this.tone(f * 1.5, 0.16, 0.1, 'sawtooth', f * 1.6, 0.02);
