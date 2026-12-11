@@ -160,7 +160,7 @@ Events fire from the Bonus Wheel, pressure thresholds, or prize pushes. Only one
 | **Cannon Barrage** (major) | Wheel | A coin cannon pops out of the Mint and the dropper becomes the cannon; each tap fires a burst of 5 coins | Tap to fire (10 shots) |
 | **Slot Machine** (major) | Wheel | The flip counter becomes three reels; tap stops each reel; 3-of-a-kind pays big | Tap ×3 |
 | **Golden Gear Jackpot** (major) | Push the Golden Gear off | Full jackpot show (§4.7); pays the progressive jackpot | — |
-| **QUAKE / Fever** (major) | Pressure 100%, wheel QUAKE | 25 s Fever: everything ×3, wall bumpers up, dropper swings fast, coin stream free (holding drops without spending), constant light show | Hold to spray |
+| **QUAKE / Fever** (major) | Pressure 100%, wheel QUAKE | 20 s Fever: everything ×3 (×4, then ×5 for later QUAKEs in a run), wall bumpers up, dropper swings fast, coin stream free (holding drops without spending), constant light show | Hold to spray |
 | **Overdrive** (meta) | 3 Quakes in one session | The cabinet "explodes": a white-out, then a remixed, gold-plated machine for 60 s with ×5 everything | Hold to spray |
 | **Warp** (major) | A coin enters an open warp portal | The camera dives through the portal into a 20–30 s bonus world (§3.6.3), then pops back out | Depends on the world |
 | **Breakthrough** (meta) | The level's Crack meter fills | The tray floor shatters and the whole game falls to the next level (§3.6.1) | — |
@@ -266,7 +266,7 @@ The machine's whole presentation is driven by **pressure tier**. Each tier layer
 | 1 Warm | 25–49% | Lights chase faster, occasional steam, gauge needle twitch | +percussion layer |
 | 2 Hot | 50–74% | Magenta, sparks from pipes, constant micro-shake (very small), Tesla arcs more often | +bass layer, 110 BPM |
 | 3 Critical | 75–99% | Red hazard stripes, warning klaxon light spins, gauge cracks, camera breathes in and out | +alarm synth, 120 BPM |
-| QUAKE | 100% | Everything at once: rainbow strobe, fireworks, ×3, full shake on start | Fever track, 140 BPM |
+| QUAKE | 100% | Everything at once: rainbow strobe, fireworks, ×3 to ×5, full shake on start | Fever track, 140 BPM |
 
 ### 4.4 Tension moments (the pusher's best drama)
 
@@ -277,7 +277,7 @@ The machine's whole presentation is driven by **pressure tier**. Each tier layer
 
 ### 4.5 Fever (QUAKE)
 
-A 25 s state where the whole machine goes berserk: ×3 payouts, free coin stream, wall bumpers, fast dropper,
+A 20 s state where the whole machine goes berserk: ×3 to ×5 payouts, free coin stream, wall bumpers, fast dropper,
 lightning everywhere, the Bonus Wheel spinning on its own, and constant confetti. It ends with a "cool-down"
 sequence: steam venting, lights fading to cyan, and the tally rolling up on the counter.
 
@@ -526,7 +526,7 @@ A built-in **perf HUD** (`?debug`, or `--perf-overlay` in the desktop app) shows
 |---|---|
 | No aim (random entry) | Swinging dropper with a laser line, gates and a moving HOT target |
 | One peg board, one disk | 12+ contraptions in four zones, each reacting to every coin |
-| Party Time modes | Pressure meter with five escalation tiers and a 25 s QUAKE Fever, plus Overdrive |
+| Party Time modes | Pressure meter with five escalation tiers and a 20 s QUAKE Fever, plus Overdrive |
 | Flash overlays, LED chases | A juice system: shake, hit-stop, slow-mo, camera shots, particles, lightning, popups, squash and stretch, all weighted per event |
 | Two music beds | Adaptive stem music by tier, a combo pitch ladder, event stingers |
 | Static cabinet | The machine grows: parts get installed as you score |
