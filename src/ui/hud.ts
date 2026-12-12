@@ -17,9 +17,21 @@ export interface HudState {
   scores: HighScore[];
   finalScore: number;
   now: number;
+  /** Fever remains legible after its opening title card has cleared. */
+  fever: boolean;
+  multiplier: number;
 }
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+/** The center banner keeps a QUAKE's reward legible without hiding sudden death. */
+export function bannerFor(phase: RunPhase, fever: boolean, multiplier: number, grace: number): string {
+  const suddenDeath = phase === 'suddenDeath' ? `OUT OF COINS ${Math.ceil(grace)}` : '';
+  if (fever) return suddenDeath ? `QUAKE x${multiplier}! · ${suddenDeath}` : `QUAKE x${multiplier}!`;
+  if (phase === 'lastCall') return 'LAST CALL!';
+  if (suddenDeath) return suddenDeath;
+  return phase === 'sweep' ? 'FINAL PUSH!' : '';
+}
 
 /**
  * The run's DOM layer: the clock and stock chips at the top, the LAST CALL / SUDDEN DEATH banners, the "PRESS TO PLAY"
@@ -114,8 +126,7 @@ export class Hud {
     }
     this.toastEl.classList.toggle('on', this.toastClock < this.toastUntil);
     const active = s.phase === 'playing' || s.phase === 'suddenDeath' || s.phase === 'lastCall' || s.phase === 'sweep';
-    const banner =
-      s.phase === 'lastCall' ? 'LAST CALL!' : s.phase === 'suddenDeath' ? `OUT OF COINS ${Math.ceil(s.grace)}` : s.phase === 'sweep' ? 'FINAL PUSH!' : '';
+    const banner = bannerFor(s.phase, s.fever, s.multiplier, s.grace);
     const prompt = s.phase === 'ready' ? 'PRESS TO PLAY' : s.showingTable && s.canStart ? 'PRESS TO PLAY AGAIN' : '';
     const key = `${active}|${Math.ceil(s.clock)}|${s.stock}|${banner}|${prompt}`;
     if (key !== this.painted) {

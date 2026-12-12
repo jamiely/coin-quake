@@ -410,6 +410,8 @@ export class Game {
       scores: this.scores,
       finalScore: this.run.finalScore,
       now: this.simTime,
+      fever: this.pressure.inFever,
+      multiplier: this.pressure.multiplier,
     });
     this.fx.setRumble(this.pressure.tier, this.pressure.inFever);
     this.fx.update(dt, this.stage.camera);
