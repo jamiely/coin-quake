@@ -202,6 +202,7 @@ export class Game {
       this.heldDuringRebuild = false;
     }
     this.runs++;
+    this.economy.startHotClock(this.simTime);
     this.run.start(this.simTime);
     this.hud.resetToys();
     this.fx.runStart();
@@ -412,6 +413,12 @@ export class Game {
       now: this.simTime,
       fever: this.pressure.inFever,
       multiplier: this.pressure.multiplier,
+      gate: gateAt(this.dropperX),
+      hotGate: this.economy.hotGate,
+      hotSeconds: this.economy.hotSeconds(this.simTime),
+      canAim: !this.rebuilding && !this.fx.celebration.active &&
+        (this.run.phase === 'playing' || this.run.phase === 'lastCall') &&
+        (this.run.stock > 0 || this.pressure.inFever),
     });
     this.fx.setRumble(this.pressure.tier, this.pressure.inFever);
     this.fx.update(dt, this.stage.camera);

@@ -1,3 +1,4 @@
+import { RULES, type GateIndex } from '../config';
 import type { FigurineKind } from '../sim/physics';
 import { TOY_NAMES, toyPicture } from './toys';
 import type { HighScore, InitialsEntry } from '../rules/arcade';
@@ -20,6 +21,22 @@ export interface HudState {
   /** Fever remains legible after its opening title card has cleared. */
   fever: boolean;
   multiplier: number;
+  gate: GateIndex;
+  hotGate: GateIndex;
+  hotSeconds: number;
+  canAim: boolean;
+}
+
+const GATE_NAMES = ['LEFT', 'CENTER', 'RIGHT'] as const;
+
+/** Aiming at the HOT gate earns the existing tag; don't suggest a shot during an overlay or sweep. */
+export function hotCue(gate: GateIndex, hotGate: GateIndex, seconds: number, canAim: boolean) {
+  if (!canAim) return null;
+  return {
+    target: `HOT ${GATE_NAMES[hotGate]} x${RULES.hotMultiplier}`,
+    seconds: Math.ceil(Math.max(0, seconds)),
+    aligned: gate === hotGate,
+  };
 }
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -41,6 +58,10 @@ export class Hud {
   private readonly el: HTMLDivElement;
   private readonly clock: HTMLDivElement;
   private readonly stock: HTMLDivElement;
+  private readonly hot: HTMLDivElement;
+  private readonly hotTarget: HTMLDivElement;
+  private readonly hotTiming: HTMLDivElement;
+  private hotPainted = '';
   private readonly banner: HTMLDivElement;
   private readonly prompt: HTMLDivElement;
   private readonly entry: HTMLDivElement;
@@ -73,6 +94,9 @@ export class Hud {
     const chips = div('hud-chips');
     this.clock = div('hud-chip hud-clock', chips);
     this.stock = div('hud-chip hud-stock', chips);
+    this.hot = div('hud-chip hud-hot');
+    this.hotTarget = div('hot-target', this.hot);
+    this.hotTiming = div('hot-timing', this.hot);
     this.banner = div('hud-banner');
     this.prompt = div('hud-prompt');
     this.entry = div('hud-entry');
@@ -141,6 +165,15 @@ export class Hud {
       this.banner.classList.toggle('danger', s.phase === 'suddenDeath');
       this.prompt.textContent = prompt;
       this.prompt.classList.toggle('on', prompt !== '');
+    }
+    const cue = hotCue(s.gate, s.hotGate, s.hotSeconds, s.canAim);
+    const hotKey = cue ? `${cue.target}|${cue.seconds}|${cue.aligned}` : '';
+    if (hotKey !== this.hotPainted) {
+      this.hotPainted = hotKey;
+      this.hot.classList.toggle('on', cue !== null);
+      this.hot.classList.toggle('aligned', cue?.aligned ?? false);
+      this.hotTarget.textContent = cue?.target ?? '';
+      this.hotTiming.textContent = cue ? `${cue.aligned ? 'DROP NOW!' : 'AIM'} · ${cue.seconds}s` : '';
     }
     this.paintEntry(s);
     this.paintTable(s);
