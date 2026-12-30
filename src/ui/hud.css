@@ -98,6 +98,33 @@
   border-radius: 50%;
 }
 
+/* Centered over the lower cabinet apron, away from the physical pressure gauge and tray.
+   Use text as well as color, not a flash, to make timing legible with sound off. */
+.hud-hot {
+  position: absolute;
+  left: 50%;
+  top: 82.5%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  visibility: hidden;
+  gap: calc(var(--hu) * 0.65);
+  min-width: calc(var(--hu) * 31);
+  padding: calc(var(--hu) * 0.7) calc(var(--hu) * 1.1);
+  align-content: center;
+  white-space: nowrap;
+  color: var(--gold);
+  font-size: calc(var(--hu) * 3.2);
+  background: #502340;
+}
+.hud-hot.on { visibility: visible; }
+.hud-hot.aligned {
+  color: var(--ink);
+  background: var(--gold);
+  -webkit-text-stroke: 0;
+  box-shadow: 0 calc(var(--hu) * 0.8) 0 #c95d28;
+}
+.hot-timing { font-size: calc(var(--hu) * 2.8); }
+
 .hud-chip.warn {
   color: #ffb02e;
   animation: hud-pulse 0.5s ease-in-out infinite alternate;

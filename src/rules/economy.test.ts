@@ -36,6 +36,23 @@ describe('Economy', () => {
     expect(refillFor('standard', undefined, true)).toBe(RULES.hotRefill);
   });
 
+  it('gives each run a full HOT window, even on a long-lived simulation clock', () => {
+    const e = new Economy(new Rng(7));
+    const gate = e.hotGate;
+    const interval = e.hotSeconds(0);
+    expect(interval).toBeGreaterThanOrEqual(RULES.hotMinHold);
+    expect(interval).toBeLessThanOrEqual(RULES.hotMaxHold);
+    e.startHotClock(500);
+    expect(e.hotGate).toBe(gate);
+    expect(e.hotSeconds(500)).toBeCloseTo(interval);
+    expect(e.tick(500 + interval - 0.01)).toEqual([]);
+    expect(e.hotSeconds(500 + interval - 0.01)).toBeCloseTo(0.01);
+    expect(e.tick(500 + interval)).toEqual([{ type: 'hotMoved', gate: e.hotGate }]);
+    expect(e.hotGate).not.toBe(gate);
+    expect(e.hotSeconds(500 + interval)).toBeGreaterThanOrEqual(RULES.hotMinHold);
+    expect(e.hotSeconds(10_000)).toBe(0);
+  });
+
   it('moves the HOT tag to a different gate every 20 to 30 seconds', () => {
     const e = new Economy(new Rng(7));
     const moves: number[] = [];

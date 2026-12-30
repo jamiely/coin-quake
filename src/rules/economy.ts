@@ -24,10 +24,22 @@ export class Economy {
   points = 0;
   hotGate: GateIndex;
   private nextHotAt: number;
+  private hotDuration: number;
 
   constructor(private readonly rng: Rng) {
     this.hotGate = Math.floor(rng.next() * 3) as GateIndex;
-    this.nextHotAt = this.holdTime();
+    this.hotDuration = this.holdTime();
+    this.nextHotAt = this.hotDuration;
+  }
+
+  /** A new run gets a full HOT window on the current gate, even after a long idle or previous run. */
+  startHotClock(simTime: number): void {
+    this.nextHotAt = simTime + this.hotDuration;
+  }
+
+  /** Exact remaining simulation time; presentation can round up without altering the rule. */
+  hotSeconds(simTime: number): number {
+    return Math.max(0, this.nextHotAt - simTime);
   }
 
   /** Tags a coin dropped through `gate`. */
@@ -52,7 +64,8 @@ export class Economy {
   tick(simTime: number): RuleEvent[] {
     if (simTime < this.nextHotAt) return [];
     this.hotGate = ((this.hotGate + 1 + Math.floor(this.rng.next() * 2)) % 3) as GateIndex;
-    this.nextHotAt = simTime + this.holdTime();
+    this.hotDuration = this.holdTime();
+    this.nextHotAt = simTime + this.hotDuration;
     return [{ type: 'hotMoved', gate: this.hotGate }];
   }
 
